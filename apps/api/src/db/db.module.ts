@@ -7,7 +7,9 @@ const POOL = Symbol('POOL');
 const handle = {
   provide: 'DB_HANDLE',
   useFactory: () => {
-    const url = process.env.DATABASE_URL;
+    // On a hosted database APP_DATABASE_URL is a user that can change data but not tables.
+    // DATABASE_URL (the owner) is what migrations use, and the fallback for local development.
+    const url = process.env.APP_DATABASE_URL || process.env.DATABASE_URL;
     if (!url) throw new Error('DATABASE_URL is not set');
     return createDb(url);
   },

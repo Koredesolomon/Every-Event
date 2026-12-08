@@ -36,6 +36,7 @@ The web server calls the API through a binding, which sets `API_URL`; do not set
 Set these project environment variables:
 
 - `DATABASE_URL`: hosted Postgres, using its pooled connection string
+- `APP_DATABASE_URL`: the same database as a user limited to reading and writing rows (no `CREATE`, `ALTER` or `DROP`). The API uses it when set
 - `SMTP_URL`, `MAIL_FROM`, `SUPPORT_EMAIL`: a real email provider
 - `WEB_ORIGIN`: the public address of the site, used in email links
 - `ENABLE_EXPERIMENTAL_COREPACK=1`: so Vercel uses the pnpm version in `package.json`
