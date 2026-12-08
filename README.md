@@ -27,3 +27,20 @@ docs/       guides, decisions
 ## Rules to reimplement
 
 Rules specified by the prototype in `../EveryEvent/everyevent`: event status machine, free/paid lock, scoped permissions, registration in one locked transaction, group registration, capacity under load, CSV export safety. Its checks serve as acceptance tests to rewrite for the new stack: 102 event and permission checks, 81 registration checks, and the 50-parallel capacity race (re-run on PostgreSQL).
+
+## Deploying to Vercel
+
+`vercel.json` defines two services in one project: `web` (public, everything) and `api` (public under `/api`).
+The web server calls the API through a binding, which sets `API_URL`; do not set it yourself.
+
+Set these project environment variables:
+
+- `DATABASE_URL`: hosted Postgres, using its pooled connection string
+- `SMTP_URL`, `MAIL_FROM`, `SUPPORT_EMAIL`: a real email provider
+- `WEB_ORIGIN`: the public address of the site, used in email links
+- `ENABLE_EXPERIMENTAL_COREPACK=1`: so Vercel uses the pnpm version in `package.json`
+
+Apply database migrations yourself before the first deploy and after schema changes:
+`DATABASE_URL=... pnpm --filter @everyevent/db migrate`
+
+Not yet covered: scheduled messages and reminders rely on a timer that does not run reliably on serverless functions.

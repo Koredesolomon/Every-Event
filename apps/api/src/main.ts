@@ -10,7 +10,10 @@ try {
 }
 
 async function bootstrap() {
-  const app = await NestFactory.create<NestFastifyApplication>(AppModule, new FastifyAdapter());
+  // On Vercel the public path arrives unchanged (/api/events). Our routes have no prefix, so drop it.
+  // Calls from the web service use the internal address without /api and pass straight through.
+  const adapter = new FastifyAdapter({ rewriteUrl: (req: { url?: string }) => (req.url ?? '/').replace(/^\/api(?=\/|\?|$)/, '') || '/' });
+  const app = await NestFactory.create<NestFastifyApplication>(AppModule, adapter);
   await app.register(fastifyCookie);
   app.enableCors({ origin: process.env.WEB_ORIGIN ?? 'http://localhost:3000', credentials: true });
   app.enableShutdownHooks();

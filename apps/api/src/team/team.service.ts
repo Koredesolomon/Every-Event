@@ -1,3 +1,4 @@
+import { background } from '../mail/background.js';
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, inArray, invites, isNull, memberships, organisations, users, events, type Db } from '@everyevent/db';
@@ -66,14 +67,14 @@ export class TeamService {
       input.role === 'checkin' && input.eventIds.length
         ? (await this.db.select({ title: events.title }).from(events).where(inArray(events.id, input.eventIds))).map((e) => e.title).join(', ')
         : '';
-    void this.mail.sendInvite(input.email, {
+    background(this.mail.sendInvite(input.email, {
       inviter: inviter.name,
       organisation: org?.name ?? 'an organisation',
       role: ROLE_LABELS[input.role],
       summary: ROLE_SUMMARY[input.role],
       events: eventNames,
       token,
-    });
+    }));
   }
 
   async revoke(orgId: string, inviteId: string) {

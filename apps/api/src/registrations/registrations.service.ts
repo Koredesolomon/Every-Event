@@ -1,3 +1,4 @@
+import { background } from '../mail/background.js';
 import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { and, desc, eq, events, ilike, organisations, inArray, ne, or, registrations, sql, ticketTypes, type Db } from '@everyevent/db';
 import type { PaymentRow, PaymentsDto, RegistrationRow, RegistrationsPage } from '@everyevent/shared';
@@ -129,7 +130,7 @@ export class RegistrationsService {
     if (j.r.status === 'cancelled') throw new ConflictException({ message: 'This registration was cancelled.' });
     if (j.r.status === 'confirmed') return this.get(orgId, id);
     await this.db.update(registrations).set({ status: 'confirmed' }).where(eq(registrations.id, id));
-    void this.mail.sendTickets(j.r.email, { name: j.r.name, eventTitle: j.e.title, when: '', tickets: [{ name: j.r.name, code: j.r.code }], paid: false, reference: null, brand: await this.brandFor(orgId, j.e) });
+    background(this.mail.sendTickets(j.r.email, { name: j.r.name, eventTitle: j.e.title, when: '', tickets: [{ name: j.r.name, code: j.r.code }], paid: false, reference: null, brand: await this.brandFor(orgId, j.e) }));
     return this.get(orgId, id);
   }
 
@@ -158,7 +159,7 @@ export class RegistrationsService {
   async resend(orgId: string, id: string) {
     const j = await this.rowOf(orgId, id);
     if (j.r.status !== 'confirmed') throw new ConflictException({ message: 'Only a confirmed ticket can be sent.' });
-    void this.mail.sendTickets(j.r.email, { name: j.r.name, eventTitle: j.e.title, when: '', tickets: [{ name: j.r.name, code: j.r.code }], paid: false, reference: null, brand: await this.brandFor(orgId, j.e) });
+    background(this.mail.sendTickets(j.r.email, { name: j.r.name, eventTitle: j.e.title, when: '', tickets: [{ name: j.r.name, code: j.r.code }], paid: false, reference: null, brand: await this.brandFor(orgId, j.e) }));
   }
 
   async csv(orgId: string, eventId: string): Promise<string> {

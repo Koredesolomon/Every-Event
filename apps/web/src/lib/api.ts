@@ -1,13 +1,12 @@
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import type { EventDto } from "@everyevent/shared";
-
-const API = process.env.API_URL ?? "http://localhost:4000";
+import { apiUrl } from "./api-url";
 
 /** GETs from the API on the server, as the signed-in person. */
 export async function apiGet<T>(path: string): Promise<T | null> {
   const jar = await cookies();
-  const response = await fetch(`${API}${path}`, { headers: { cookie: jar.toString() }, cache: "no-store" });
+  const response = await fetch(apiUrl(path), { headers: { cookie: jar.toString() }, cache: "no-store" });
   if (response.status === 404) return null;
   // A role that may not see this screen sees a clear no-access screen instead of an error.
   if (response.status === 403) redirect("/no-access");

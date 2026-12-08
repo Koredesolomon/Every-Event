@@ -5,15 +5,14 @@ import { AcceptInviteForm } from "@/components/auth/accept-invite-form";
 import { AuthShell } from "@/components/auth/auth-shell";
 import { Alert, ButtonLink } from "@/components/ui";
 import { getSessionUser } from "@/lib/session";
+import { apiUrl } from "@/lib/api-url";
 
 export const metadata: Metadata = { title: "Accept invite" };
-
-const API = process.env.API_URL ?? "http://localhost:4000";
 
 async function Invite({ searchParams }: { searchParams: Promise<{ token?: string }> }) {
   const { token } = await searchParams;
   if (!token) return <Alert tone="error" title="This link is not complete">Open the link from your email again.</Alert>;
-  const response = await fetch(`${API}/invites/${encodeURIComponent(token)}`, { cache: "no-store" });
+  const response = await fetch(apiUrl(`/invites/${encodeURIComponent(token)}`), { cache: "no-store" });
   if (!response.ok) {
     return (
       <div className="flex flex-col gap-4">

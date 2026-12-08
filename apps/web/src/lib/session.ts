@@ -1,11 +1,12 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import type { SessionUser } from "@everyevent/shared";
+import { apiUrl } from "./api-url";
 
 /** The signed-in person, read on the server from the session cookie. Null when signed out. */
 export async function getSessionUser(): Promise<SessionUser | null> {
   const jar = await cookies();
-  const response = await fetch(`${process.env.API_URL ?? "http://localhost:4000"}/auth/me`, {
+  const response = await fetch(apiUrl("/auth/me"), {
     headers: { cookie: jar.toString() },
     cache: "no-store",
   });

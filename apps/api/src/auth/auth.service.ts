@@ -1,3 +1,4 @@
+import { background } from '../mail/background.js';
 import {
   BadRequestException,
   ConflictException,
@@ -74,8 +75,8 @@ export class AuthService {
         await tx.insert(memberships).values({ userId: user.id, organisationId: org.id, role: 'owner' });
         return user.id;
       });
-      void this.sendVerification(userId);
-      void this.mail.sendWelcome(input.email, { name: input.name, organisation: input.organisation });
+      background(this.sendVerification(userId));
+      background(this.mail.sendWelcome(input.email, { name: input.name, organisation: input.organisation }));
       return this.startSession(userId);
     } catch (error) {
       if (isUniqueViolation(error)) {
@@ -146,7 +147,7 @@ export class AuthService {
     const [user] = await this.db.select().from(users).where(eq(users.id, userId)).limit(1);
     if (!user || user.emailVerifiedAt) return;
     const token = await this.issueToken(userId, 'verify_email', VERIFY_HOURS);
-    if (token) void this.mail.sendVerification(user.email, user.name, token);
+    if (token) background(this.mail.sendVerification(user.email, user.name, token));
   }
 
   async verifyEmail(token: string) {
@@ -159,7 +160,7 @@ export class AuthService {
     const [user] = await this.db.select().from(users).where(eq(users.email, email)).limit(1);
     if (!user) return;
     const token = await this.issueToken(user.id, 'reset_password', RESET_HOURS);
-    if (token) void this.mail.sendPasswordReset(user.email, user.name, token);
+    if (token) background(this.mail.sendPasswordReset(user.email, user.name, token));
   }
 
   /** Sets the new password and signs the account out everywhere, in case someone else had it. */

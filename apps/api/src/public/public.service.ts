@@ -1,3 +1,4 @@
+import { background } from '../mail/background.js';
 import { BadRequestException, ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { and, coupons, eq, events, inArray, ne, organisations, registrations, sql, ticketTypes, type Db } from '@everyevent/db';
@@ -242,9 +243,9 @@ export class PublicService {
     const date = when(e.startsAt);
     const brand = eventBrand(e, org.name);
     if (input.sendTo === 'each') {
-      for (const r of created.rows) void this.mail.sendTickets(r.email, { name: r.name, eventTitle: e.title, when: date, tickets: [r], paid, reference, brand });
+      for (const r of created.rows) background(this.mail.sendTickets(r.email, { name: r.name, eventTitle: e.title, when: date, tickets: [r], paid, reference, brand }));
     } else {
-      void this.mail.sendTickets(input.leader.email, { name: input.leader.name, eventTitle: e.title, when: date, tickets: created.rows, paid, reference, brand });
+      background(this.mail.sendTickets(input.leader.email, { name: input.leader.name, eventTitle: e.title, when: date, tickets: created.rows, paid, reference, brand }));
     }
 
     return {
@@ -292,7 +293,7 @@ export class PublicService {
       .from(registrations)
       .innerJoin(events, eq(events.id, registrations.eventId))
       .where(and(eq(registrations.email, email), ne(registrations.status, 'cancelled'), eventId ? eq(registrations.eventId, eventId) : sql`true`));
-    if (rows.length > 0) void this.mail.sendFindTicket(email, rows);
+    if (rows.length > 0) background(this.mail.sendFindTicket(email, rows));
   }
 
   /** The events a visitor can search for tickets in: only live ones. */

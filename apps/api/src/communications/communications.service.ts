@@ -1,3 +1,4 @@
+import { background } from '../mail/background.js';
 import { BadRequestException, ConflictException, Inject, Injectable, Logger, NotFoundException, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { and, desc, eq, events, inArray, isNull, lte, messages, organisations, registrations, sql, type Db } from '@everyevent/db';
 import { AUDIENCES, type Audience, type CommunicationsDto, type MessageDto, type MessageInput } from '@everyevent/shared';
@@ -78,7 +79,7 @@ export class CommunicationsService implements OnModuleInit, OnModuleDestroy {
       .insert(messages)
       .values({ eventId: id, kind: 'manual', audience: input.audience, subject: input.subject, body: input.body, scheduledFor: at, recipientCount: recipients.length, createdBy: userId })
       .returning();
-    if (!at) void this.deliver(row!.id);
+    if (!at) background(this.deliver(row!.id));
     return toDto(row!);
   }
 
@@ -136,7 +137,7 @@ export class CommunicationsService implements OnModuleInit, OnModuleDestroy {
       .insert(messages)
       .values({ eventId, kind: 'cancelled', audience: 'everyone', subject: `${row.e.title} has been cancelled`, body: 'Cancellation notice', recipientCount: count, createdBy: userId })
       .returning();
-    void this.deliver(msg!.id);
+    background(this.deliver(msg!.id));
   }
 
   private async tick() {
