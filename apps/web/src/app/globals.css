@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/*
+ * EveryEvent design tokens, from the Pass 1 design system. Light theme only for now.
+ * A dark theme can be added later by overriding these --ee-* variables.
+ */
+
+:root {
+  --ee-teal: #0f5c5c;
+  --ee-teal-hover: #024444;
+  --ee-card: #ffffff;
+  --ee-field: #ffffff;
+  --ee-teal-soft: #c7f6f5;
+  --ee-on-teal: #ffffff;
+  --ee-lime: #c7db5a;
+  --ee-lime-soft: #f3fec5;
+  --ee-checked-in: #1e7b34;
+  --ee-checked-in-soft: #e5ffe7;
+  --ee-warning: #6f4a03;
+  --ee-warning-soft: #ffe7c8;
+  --ee-error: #b3261e;
+  --ee-error-soft: #fef4f3;
+  --ee-surface-100: #f7fafa;
+  --ee-surface-200: #e9f1f1;
+  --ee-line: #d3dede;
+  --ee-line-strong: #6c8585;
+  --ee-ink: #0f1f1f;
+  --ee-ink-muted: #4a6060;
+  color-scheme: light;
+}
+
+@theme inline {
+  /* Semantic colours: bg-teal, text-ink-muted, border-line, ... */
+  --color-teal: var(--ee-teal);
+  --color-teal-hover: var(--ee-teal-hover);
+  --color-card: var(--ee-card);
+  --color-field: var(--ee-field);
+  --color-teal-soft: var(--ee-teal-soft);
+  --color-on-teal: var(--ee-on-teal);
+  --color-lime: var(--ee-lime);
+  --color-lime-soft: var(--ee-lime-soft);
+  --color-checked-in: var(--ee-checked-in);
+  --color-checked-in-soft: var(--ee-checked-in-soft);
+  --color-warning: var(--ee-warning);
+  --color-warning-soft: var(--ee-warning-soft);
+  --color-error: var(--ee-error);
+  --color-error-soft: var(--ee-error-soft);
+  --color-surface-100: var(--ee-surface-100);
+  --color-surface-200: var(--ee-surface-200);
+  --color-line: var(--ee-line);
+  --color-line-strong: var(--ee-line-strong);
+  --color-ink: var(--ee-ink);
+  --color-ink-muted: var(--ee-ink-muted);
+
+  /* Fonts are loaded in layout.tsx and exposed as CSS variables. */
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
+}
+
+@theme {
+  /* Brand ramps (fixed, theme-independent): bg-teal-700, bg-lime-200, ... */
+  --color-teal-50: #dcfffe;
+  --color-teal-100: #c7f6f5;
+  --color-teal-200: #a9e5e4;
+  --color-teal-300: #83cdcc;
+  --color-teal-400: #5db2b1;
+  --color-teal-500: #3b9696;
+  --color-teal-600: #1e7a7a;
+  --color-teal-700: #0f5c5c;
+  --color-teal-800: #024444;
+  --color-teal-900: #082727;
+  --color-lime-50: #f3fec5;
+  --color-lime-100: #e6f4ae;
+  --color-lime-200: #c7db5a;
+  --color-lime-300: #b7c95a;
+  --color-lime-400: #9bad21;
+  --color-lime-500: #819005;
+  --color-lime-600: #677400;
+  --color-lime-700: #4f5903;
+  --color-lime-800: #383f01;
+  --color-lime-900: #202501;
+
+  /* Type scale: text-display, text-h1, text-h2, text-h3, text-price, text-body, text-button, text-small, text-label */
+  --text-display: 48px;
+  --text-display--line-height: 52px;
+  --text-display--letter-spacing: -0.01em;
+  --text-display--font-weight: 600;
+  --text-h1: 32px;
+  --text-h1--line-height: 38px;
+  --text-h1--letter-spacing: -0.01em;
+  --text-h1--font-weight: 600;
+  --text-h2: 24px;
+  --text-h2--line-height: 30px;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h2--font-weight: 600;
+  --text-h3: 18px;
+  --text-h3--line-height: 24px;
+  --text-h3--font-weight: 600;
+  --text-price: 18px;
+  --text-price--line-height: 24px;
+  --text-price--font-weight: 600;
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-button: 15px;
+  --text-button--line-height: 20px;
+  --text-button--font-weight: 600;
+  --text-small: 14px;
+  --text-small--line-height: 20px;
+  --text-label: 12px;
+  --text-label--line-height: 16px;
+  --text-label--font-weight: 600;
+
+  /* Radii: inputs 4, buttons and cards 10, tickets and modals 16, pills full */
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shared motion */
+  --animate-rise: ee-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-float: ee-float 4s ease-in-out infinite;
+  --animate-glow: ee-glow 4s ease-in-out infinite;
+  --animate-grow: ee-grow 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulse-dot: ee-pulse 1.8s ease-out infinite;
+
+  @keyframes ee-rise {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes ee-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes ee-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(15 92 92 / 0); }
+    50% { box-shadow: 0 0 0 8px rgb(15 92 92 / 0.14); }
+  }
+  @keyframes ee-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  @keyframes ee-pulse {
+    0% { box-shadow: 0 0 0 0 rgb(30 123 52 / 0.45); }
+    100% { box-shadow: 0 0 0 10px rgb(30 123 52 / 0); }
+  }
+}
+
+/* Left and right page padding: 8% on every screen. No max-width. */
+@utility px-page {
+  padding-inline: 8%;
+}
+
+@layer base {
+  html {
+    background: var(--ee-surface-100);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--ee-surface-100);
+    color: var(--ee-ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  a { color: var(--ee-teal); }
+  a:hover { color: var(--ee-teal-hover); }
+
+  /* Money and counts line up in columns. */
+  .tabular { font-variant-numeric: tabular-nums; }
+
+  :focus-visible {
+    outline: 2px solid var(--ee-teal);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--ee-lime);
+    color: #0f1f1f;
+  }
+
+  /* Touch targets stay at least 44px on coarse pointers. */
+  @media (pointer: coarse) {
+    button, [role="button"], input:not([type="checkbox"], [type="radio"]), select {
+      min-height: 44px;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

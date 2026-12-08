@@ -1,0 +1,1 @@
+ALTER TABLE "registrations" ADD COLUMN "checked_in_by" text;

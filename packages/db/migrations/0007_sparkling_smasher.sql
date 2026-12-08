@@ -1,0 +1,1 @@
+ALTER TABLE "memberships" ADD COLUMN "event_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

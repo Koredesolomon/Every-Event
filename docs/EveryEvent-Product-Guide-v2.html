@@ -1,0 +1,295 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>EveryEvent Product Guide v2: the subscription platform for church events</title>
+<style>
+@page{size:A4;margin:18mm 16mm 20mm}
+*{box-sizing:border-box}
+body{font:10.5pt/1.55 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#2b3b3b;margin:0}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:#0f1f1f;margin:0;line-height:1.25}
+h1{font-size:34pt;color:#0f5c5c}
+h2{font-size:17pt;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid #c7db5a;page-break-after:avoid}
+h3{font-size:12pt;margin:16px 0 4px;color:#0f5c5c;page-break-after:avoid}
+p{margin:6px 0}ul,ol{margin:6px 0 6px 20px;padding:0}li{margin:3px 0}
+.cover{padding-top:62mm;page-break-after:always}
+.tag{font-size:15pt;color:#4a6060;margin-top:10px}
+.meta{font-size:9.5pt;color:#4a6060;margin-top:30px}
+.pb{page-break-before:always}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt;page-break-inside:auto}
+tr{page-break-inside:avoid}
+th,td{border:1px solid #d3dede;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#eef6f6;color:#0f3a3a}
+.box{background:#eef6f6;border-left:4px solid #1e7a7a;padding:8px 12px;margin:10px 0;page-break-inside:avoid}
+.dec{background:#fff8e1;border-left:4px solid #c79100;padding:8px 12px;margin:12px 0;page-break-inside:avoid}
+.dec b.l{color:#8a6d00;letter-spacing:.04em}
+.rule{background:#0f5c5c;color:#fff;padding:10px 14px;border-radius:6px;margin:12px 0;font-weight:600;page-break-inside:avoid}
+.good{color:#1e7a7a;font-weight:700}.new{color:#7a3fb0;font-weight:700}
+.small{font-size:9pt;color:#4a6060}
+code,pre{font-family:Menlo,Consolas,monospace;font-size:8.8pt;background:#f3f7f7;border-radius:3px}
+code{padding:0 3px}pre{padding:8px 10px;white-space:pre-wrap;page-break-inside:avoid}
+.cols{display:flex;gap:14px}.cols>div{flex:1}
+.flow{white-space:pre-wrap;font-family:Menlo,monospace;font-size:8.8pt;background:#f3f7f7;padding:8px 10px;border-radius:4px;margin:8px 0;page-break-inside:avoid}
+</style></head><body>
+
+<div class="cover">
+<h1>EveryEvent</h1>
+<div class="tag">Church events, organised.<br>The subscription platform for registration, payment, tickets, check-in and reporting.</div>
+<div class="meta"><b>Product Guide, version 2</b><br>
+Prepared 28 October 2026 for Korede, founder.<br>
+Status: draft for decision. Three founder decisions are marked <b>DECISION</b> in amber boxes.</div>
+</div>
+
+<h2 style="margin-top:0">How to read this guide</h2>
+<p>This guide describes a <b>hosted product that churches subscribe to</b>: the workflows, the district/zone/church structure, the free/paid separation, and everything that makes it a business: customer accounts (tenants), billing, how money moves, onboarding, hosting, privacy and a launch plan.</p>
+<p><span class="dec-key"><b>DECISION</b></span> marks a choice only the founder can make. A recommendation is given, with the reasoning.</p>
+
+<h2>1. Product vision</h2>
+<h3>One sentence</h3>
+<p>EveryEvent is a subscription platform that lets churches, districts and denominations create events, register people individually or in groups, collect payment, issue QR tickets, check people in and see who came, from which church, zone and district, without spreadsheets.</p>
+<h3>The lifecycle it automates</h3>
+<div class="flow">Create → Register → (Pay) → Confirm → Ticket → Check in → Attend → Report</div>
+<h3>What a church needs to know</h3>
+<ul><li>Which events are happening, and who is registering?</li><li>Which church, zone and district is each person from?</li><li>Who has paid, who has not, and which payments failed?</li><li>Who registered as a group, and who actually attended?</li><li>How much money came in, and what has been refunded?</li></ul>
+<div class="rule">The rule that defines the product: free and paid events are different workflows. A free event is never a paid event with a ₦0 price.</div>
+<p><b>Why a hosted platform.</b> A hosted product reaches any church with a phone, makes reminders and payments dependable (no reliance on a shared host), and lets districts and denominations see across many churches. It also supports recurring revenue.</p>
+<p><b>The one rule for every feature (unchanged):</b> it must reduce the administrative work of running an event. Admins should never compile lists, reconcile payments, make tickets or QR codes, count attendance or build spreadsheets by hand.</p>
+
+<h2>2. Who it is for, and how accounts work</h2>
+<h3>Customers</h3>
+<table><tr><th>Customer</th><th>Example</th><th>What they need most</th></tr>
+<tr><td>Single church</td><td>One local church running youth camps and conferences</td><td>Simple registration, payment, tickets and check-in</td></tr>
+<tr><td>District or zone office</td><td>A district running an annual convention for 40 churches</td><td>Group registration by church, reports by church/zone, scoped admins</td></tr>
+<tr><td>Denomination or ministry</td><td>A national body with several districts</td><td>Everything above, plus control across districts and finance reporting</td></tr></table>
+<h3>The account model (tenancy)</h3>
+<p>Every customer is an <b>Organization account</b> (a "tenant"). All of that customer's data lives inside it and can never be seen by another customer. Inside an account there is a hierarchy.</p>
+<div class="flow">Platform (EveryEvent staff)
+  └─ Organization account  (the subscriber: a church, district or denomination)
+       └─ District → Zone → Church   (optional levels, defined by the customer)
+            └─ Events → Registrations → Attendees</div>
+<div class="dec"><b class="l">DECISION D1: who is the customer?</b>
+<p><b>Recommendation:</b> the subscriber is an Organization account at any level. A single church is simply an account with one church and no districts. A district or denomination is an account whose hierarchy has several churches. This serves all three customer types with one product, and the hierarchy (districts, zones, churches, scoped permissions) becomes the account's internal structure.</p>
+<p><b>Alternative:</b> sell only to districts/denominations first (fewer, larger customers, harder sales) or only to single churches (easy to start, small revenue, weaker differentiation). If you choose one, the first pilot list and the pricing in section 12 change.</p></div>
+<h3>Two layers of roles</h3>
+<table><tr><th>Layer</th><th>Roles</th><th>Can do</th></tr>
+<tr><td>Platform</td><td>Platform admin, Support, Billing</td><td>Manage accounts and plans, help customers (with a logged, time-limited, permissioned "view as"), never browse customer data casually</td></tr>
+<tr><td>Inside an account</td><td>Account owner (was Super Admin), District Admin, Zone Admin, Church Admin, Event Manager, Finance Manager, Check-in Staff, Attendee</td><td>Scoped by capability and by place in the hierarchy: a Zone Admin sees only their zone. Enforced by permission tests.</td></tr></table>
+<p>The top role inside an account is the <b>Account owner</b>: it means everything inside one account, nothing outside it.</p>
+
+<h2 class="pb">3. Free events and paid events</h2>
+<div class="cols"><div>
+<h3>Free event</h3>
+<div class="flow">Create → Publish → Register → Confirm → Ticket/QR → Check in → Attendance → Report</div>
+<p>No payment page, gateway, payment status or ₦0 order is ever created. The registration is confirmed the moment it is saved.</p></div>
+<div>
+<h3>Paid event</h3>
+<div class="flow">Create → Set prices → Publish → Register → Order → Pay → Verify → Confirm → Ticket/QR → Check in → Attendance → Financial report</div>
+<p>A registration is confirmed only after the payment provider has confirmed the exact amount. A browser redirect never confirms anything.</p></div></div>
+<p>The event's type is chosen first and locked after the first registration. The interface changes accordingly: a free event never shows prices, orders or finance screens.</p>
+<h3>Event navigation (per event)</h3>
+<table><tr><th>Free event</th><th>Paid event</th></tr><tr><td>Overview · Registrations · Attendees · Tickets · Check-in · Attendance · Reports · Settings</td><td>Overview · Registrations · Attendees · Orders · Payments · Tickets · Check-in · Attendance · Financial reports · Settings</td></tr></table>
+
+<h2>4. Events</h2>
+<table><tr><th>Area</th><th>Content</th><th>Release</th></tr>
+<tr><td>Basics</td><td>Title, slug, description, featured image, category (conference, camp, concert, training, meeting, seminar, retreat, convention, youth, children, other), owner (district, zone, church or the whole account)</td><td>First release (image picker later)</td></tr>
+<tr><td>Date and place</td><td>Start/end, timezone (default Africa/Lagos, stored in UTC), mode (in person, online, hybrid), venue, address, city, state, country, map link, online URL</td><td>First release</td></tr>
+<tr><td>Capacity</td><td>Unlimited or a hard limit. Never exceeded, even with many people registering at the same instant.</td><td>First release. Acceptance test: 50 simultaneous registrations on a 10-seat event give exactly 10, every time</td></tr>
+<tr><td>Status</td><td>Draft, scheduled, published, cancelled, archived. Computed for display: registration open/closed, sold out, ongoing, completed.</td><td>First release, including auto-publish of scheduled events</td></tr>
+<tr><td>Visibility</td><td>Public, unlisted (link only), private (team only), organisation members only</td><td>First release</td></tr>
+<tr><td>Duplicate</td><td>Copies structure, form, ticket types, prices and templates; never registrations, payments or attendance</td><td>First release, for events and forms</td></tr>
+<tr><td>Recurrence</td><td>Daily, weekly, monthly, custom. Modelled as a series with generated occurrences, not blind copies.</td><td>Later phase</td></tr>
+<tr><td>Waitlist</td><td>When full, join a waitlist; a cancellation offers the seat to the next person by notification</td><td>Later phase</td></tr>
+<tr><td>Invitations</td><td>Invite named people or a church to an event and track invited → registered → attended</td><td>Later phase</td></tr></table>
+
+<h2>5. Registration</h2>
+<h3>Settings per event</h3>
+<p>Registration on/off, opening and closing dates, capacity, require login, allow groups, and which questions are required.</p>
+<h3>Form builder</h3>
+<p>Every event starts with a standard form (first name, last name, email, phone, church). Admins add built-in fields (gender, date of birth) and custom questions: short answer, long answer, number, email, phone, date, drop-down, pick one, pick several, tick box, section heading. They can reorder, edit wording, mark required and remove. Names cannot be removed. A question that already has answers cannot be removed. File upload is planned.</p>
+<h3>Individual and group registration</h3>
+<ul><li>A group has one leader and one registration, with up to 200 people; each person is a full attendee record with their own ticket and QR.</li>
+<li>Members can be typed in, uploaded from a CSV list, or left as numbered placeholders ("Guest 1") to be filled in later.</li>
+<li>Members without their own church take the group's church.</li>
+<li>The church list is searchable. If a church is not listed, the person types it and it is kept for the admin to review.</li></ul>
+<h3>Every attendee remembers where they came from</h3>
+<p>The church, zone and district are saved on each attendee at registration time, so reports stay correct even if the structure changes later. Acceptance test: 100 individuals plus a 40-person group give 140 attendees, each with the correct church, zone and district.</p>
+<h3>Protection</h3>
+<p>Public sign-up is limited per connection (currently 10 per 10 minutes), phone numbers are normalised to one format (+234...), and CSV exports are made safe against spreadsheet formula injection.</p>
+
+<h2>6. Paid events: pricing, orders, payments</h2>
+<h3>Pricing</h3>
+<ul><li>Single price or several ticket types (for example Adult, Student, Child, VIP), each with its own price and optional quantity limit.</li>
+<li>Early-bird pricing with an end date, then the regular price.</li>
+<li>Quantity per type (2 × Adult, 3 × Student).</li>
+<li>Coupons: percentage or fixed, expiry, usage limit, restricted to ticket types.</li>
+<li>All money stored as whole kobo. The server always calculates the total; prices sent by the browser are ignored.</li></ul>
+<h3>Orders and payments</h3>
+<div class="flow">Registration created → Order created (server calculates amount) → Seats held for a limited time → Payment checkout → Provider webhook (signature checked) → Server verifies the transaction → Order paid → Registration confirmed → Tickets issued</div>
+<p>If payment fails, the registration stays unpaid and can retry. Unpaid holds expire and release their seats. Payment statuses: pending, processing, successful, failed, cancelled, refunded, partially refunded.</p>
+<h3>Refunds</h3>
+<p>Requested → approved → processing → refunded, or rejected. Every step is recorded in the audit log. Only Finance roles can approve.</p>
+<h3>Reporting for paid events</h3>
+<p>Gross revenue, successful and pending orders, refunds, net revenue, and breakdown by ticket type. Free events never show financial information.</p>
+
+<h2 class="pb">7. How money moves <span class="small">(highest risk in the product)</span></h2>
+<p>When a person pays for a church's event, the money must reach the church, and EveryEvent must not become a bank by accident.</p>
+<table><tr><th style="width:18%">Option</th><th>How it works</th><th>For</th><th>Against</th></tr>
+<tr><td><b>A. Church's own gateway</b></td><td>Each account connects its own Paystack account. Money goes straight from the payer to the church. EveryEvent only orchestrates and never touches funds.</td><td>Simplest compliance. No payouts to run. Fastest to launch.</td><td>Every church must open and verify a Paystack account. You earn only the subscription (no per-ticket fee).</td></tr>
+<tr><td><b>B. Split payments</b></td><td>A platform Paystack account collects and automatically splits each payment between the church's sub-account and EveryEvent's fee.</td><td>Easy for churches. A per-ticket fee is possible.</td><td>EveryEvent becomes the merchant on the platform account. Refund, dispute and settlement rules need care. Needs a conversation with Paystack.</td></tr>
+<tr><td><b>C. Platform collects and pays out</b></td><td>EveryEvent receives all money and pays churches later.</td><td>Full control.</td><td>Holding other people's money: licensing, reconciliation and fraud exposure. Not recommended.</td></tr></table>
+<div class="dec"><b class="l">DECISION D2: money flow</b>
+<p><b>Recommendation:</b> launch with <b>A</b> (the church's own Paystack keys). It is the least risky, lets you learn before touching money. decisions.md revises the order: record manual bank-transfer payments first, then add the organiser's own Paystack keys. Plan <b>B</b> as a second step once there is demand, after confirming terms with Paystack and taking legal advice. Do not build C.</p>
+<p><b>Before relying on this:</b> confirm Paystack's current terms for platforms, sub-accounts and split payments, and the regulatory position in Nigeria. This guide does not give legal advice.</p></div>
+<p>Under every option the existing safety rules hold: amounts are decided by the server, webhooks are signature-checked, a browser redirect never confirms a payment, and the payment provider is behind an interface so Flutterwave, Stripe or manual bank transfer can be added later.</p>
+
+<h2>8. Tickets, QR codes and check-in</h2>
+<h3>Ticket</h3>
+<p>Each confirmed attendee gets an individual ticket showing event name and logo, attendee name, registration number, ticket type, church, zone, district, date, venue and a QR code. A 45-person group produces 45 tickets.</p>
+<h3>QR code</h3>
+<p>The QR holds a random, unguessable token (128 bits) and no personal information. It identifies the ticket securely on the server. Public IDs: <code>EE-REG-YYYY-NNNNNN</code>, <code>EE-ORD-NNNNN</code>, <code>EE-TKT-XXXXXX</code>.</p>
+<h3>Check-in</h3>
+<table><tr><th>Scan result</th><th>Shown</th></tr>
+<tr><td>Valid</td><td>Green: attendee, event, ticket type, Check in</td></tr><tr><td>Already checked in</td><td>Amber: time of first check-in</td></tr><tr><td>Invalid</td><td>Red</td></tr><tr><td>Wrong event</td><td>Red: "ticket belongs to another event"</td></tr></table>
+<p>Manual search by name, phone, email, registration number or ticket number. Check-in staff see only what they need.</p>
+<p>Check-in must keep working when a venue's internet is weak. The check-in screen downloads the event's ticket list in advance, records scans on the device and syncs when it is back online, with duplicate-scan protection across devices. This is a key reason to be a hosted platform.</p>
+<h3>Attendance</h3>
+<p>Registration and attendance are separate: someone can register and not come. Dashboard: registered, checked in, not checked in, attendance rate, and charts over time and by church, zone, district and ticket type.</p>
+
+<h2>9. Reporting</h2>
+<table><tr><th>Report</th><th>For</th></tr>
+<tr><td>Event report: registrations, confirmed, cancelled, checked in, attendance %</td><td>All events</td></tr>
+<tr><td>Organisation report: participation and attendance by district, zone and church</td><td>All events; respects each admin's scope</td></tr>
+<tr><td>Registration trends</td><td>All events</td></tr>
+<tr><td>Financial: revenue, orders, refunds, net, by ticket type</td><td>Paid events, Finance roles only</td></tr>
+<tr><td>Exports: CSV and Excel; PDF reports</td><td>Registrations, attendees, payments, attendance.</td></tr>
+<tr><td>Imports: attendees and church structure from spreadsheets</td><td>Needed for onboarding</td></tr></table>
+
+<h2>10. Messages and notifications</h2>
+<p>One reusable notification engine: something happens (a trigger), a message is queued, and a channel sends it. Messages are queued so that a slow mail server never slows a registration, retried up to three times with growing delays, and never sent twice.</p>
+<table><tr><th>Message</th><th>When</th><th>Channel</th></tr>
+<tr><td>Registration confirmation (free)</td><td>On confirmation</td><td>Email</td></tr>
+<tr><td>Payment successful / failed</td><td>Paid events</td><td>Email</td></tr>
+<tr><td>Ticket issued</td><td>After confirmation</td><td>Email</td></tr>
+<tr><td>Reminders</td><td>7 days, 3 days, 1 day, 1 hour before (configurable)</td><td>Email, then SMS/WhatsApp</td></tr>
+<tr><td>Event updated or cancelled</td><td>On change</td><td>Email</td></tr></table>
+<p>Email is sent from a verified EveryEvent domain by default, and an account may later send from its own domain. SMS and WhatsApp carry a per-message cost, so they are an add-on with usage-based pricing (section 12).</p>
+
+<h2 class="pb">11. The customer experience</h2>
+<h3>Onboarding</h3>
+<ol><li>Sign up with email (or Google). Choose "single church" or "district / denomination".</li>
+<li>Name the organisation and pick a web address (for example <code>yourchurch.everyevent.app</code>; domain to be decided).</li>
+<li>Add the structure: type it, or import districts, zones and churches from a spreadsheet.</li>
+<li>Invite team members and give each a role and a place in the hierarchy.</li>
+<li>Create a first event with a guided wizard. Free or paid is the first question.</li>
+<li>Publish and share: a public event page and a link, QR poster, and a copy-and-paste embed for the church's existing website.</li></ol>
+<p>Goal: a first free event live in under 15 minutes without help.</p>
+<h3>Event creation wizard</h3>
+<p>Type → Details → Date and place → Registration (free) or Pricing and payment (paid) → Form → Tickets and check-in → Review and publish. A draft is saved after every step.</p>
+<h3>Public pages</h3>
+<ul><li><b>Event page</b> hosted by EveryEvent: image, title, date, place, description, free/paid, remaining spaces, deadline, and one clear button (Register now, or Register and pay).</li>
+<li><b>Registration page</b> that adapts to the event type and works on a phone.</li>
+<li><b>Event listing</b> for an account, filterable by free/paid, date, category, location, church, zone and district.</li>
+<li><b>Attendee account</b>: My events, My tickets, My registrations, My payments.</li>
+<li><b>Embeds:</b> a script or iframe that places the event list or registration form in the church's own website (WordPress, Wix, Squarespace or anything else).</li></ul>
+<h3>Branding</h3>
+<p>Accounts can set a logo, accent colour and event page banner. A custom domain is a higher-plan feature. The EveryEvent brand stays visible on lower plans.</p>
+
+<h2>12. Plans, pricing and billing</h2>
+<div class="dec"><b class="l">DECISION D3: how churches pay you</b>
+<p><b>Recommendation to test, not a final price list:</b> a free plan to get churches started, a paid plan per account, a higher plan for districts and denominations, and no per-ticket fee at launch (consistent with money-flow option A). Set prices only after talking to pilot churches.</p></div>
+<table><tr><th>Plan (working names)</th><th>For</th><th>Idea to test</th></tr>
+<tr><td>Free</td><td>A small church trying it</td><td>Free events only, limited registrations per event, EveryEvent branding, no SMS</td></tr>
+<tr><td>Church</td><td>A single church</td><td>Paid events, unlimited free events, tickets and check-in, email reminders, custom colours</td></tr>
+<tr><td>District / Denomination</td><td>Many churches</td><td>Multi-level hierarchy, scoped admins, organisation reports, finance roles, imports, API, priority support</td></tr>
+<tr><td>Add-ons</td><td>Any paid plan</td><td>SMS and WhatsApp credits, custom domain, extra storage</td></tr></table>
+<h3>Subscription lifecycle</h3>
+<ul><li><b>Trial:</b> full features for a limited period; no card needed.</li>
+<li><b>Billing:</b> monthly or yearly, charged by card or bank via the payment provider's subscription features. Verify what Paystack supports for recurring billing before committing.</li>
+<li><b>Failed payment:</b> a grace period with reminders.</li>
+<li><b>If a subscription lapses:</b> events already published keep working for people already registered (tickets, check-in) so nobody is turned away at a door. Creating new events and paid sales pause. Data is never deleted at once; it is kept for a set period and can always be exported.</li>
+<li><b>Cancelling:</b> full export, then deletion on request.</li></ul>
+
+<h2>13. Security and privacy</h2>
+<h3>Tenant isolation</h3>
+<p>Every record belongs to one account. Every query is limited to the current account, in one central place rather than remembered feature by feature, and automated tests try to read one account's data as another. This is the most important new test suite.</p>
+<h3>Application security</h3>
+<ul><li>Capability and scope checks on every sensitive action; never trust the browser, URL parameters, hidden fields or client-side prices.</li>
+<li>Input validation and output escaping, prepared queries, secure APIs, signed payment webhooks, rate limiting, and unguessable QR tokens.</li>
+<li>Audit log of important actions: capacity changes, refunds, deletions, cancellations, permission changes, and every platform-staff access to a customer account.</li>
+<li>Two-step verification for account owners and finance roles.</li>
+<li>Encrypted connections everywhere; payment keys stored encrypted; card details never touch EveryEvent.</li></ul>
+<h3>Privacy and compliance</h3>
+<ul><li>EveryEvent holds names, phones, emails and church affiliation for many churches, so it acts as a processor for each customer. Seek advice on the Nigeria Data Protection Act 2023 and any registration or notice duties; the guide does not replace legal advice.</li>
+<li>Terms of service, privacy policy, and a data-processing agreement for customers.</li>
+<li>People can ask for their data to be exported or erased; erasing keeps counts so reports still add up.</li>
+<li>Church affiliation can reveal religious belief, which is sensitive in many privacy laws. Collect only what an event needs and make optional fields truly optional.</li></ul>
+
+<h2>14. Reliability and operations</h2>
+<table><tr><th>Concern</th><th>Approach</th></tr>
+<tr><td>Event-day spikes (thousands registering or scanning at once)</td><td>Capacity locking under concurrent registration; load test to a stated target; queue for emails and webhooks; cache public pages</td></tr>
+<tr><td>Backups</td><td>Automatic daily backups with tested restores; point-in-time recovery for the database</td></tr>
+<tr><td>Uptime</td><td>Monitoring and alerts; public status page; target to be set once hosting is chosen</td></tr>
+<tr><td>Payments gone wrong</td><td>Reconciliation job compares provider records with orders; alerts on mismatch</td></tr>
+<tr><td>Support</td><td>In-app help, email support, and a way for support to see an account only with the owner's permission</td></tr>
+<tr><td>Accessibility and low bandwidth</td><td>Works on cheap phones and slow connections; keyboard and screen-reader friendly; small page weight</td></tr></table>
+
+<h2 class="pb">15. Technical direction</h2>
+<div class="box">These are recommendations for the engineering decision, not facts. The product rules above hold whichever stack is chosen.</div>
+<h3>Principles</h3>
+<ul><li><b>API first.</b> The web app, embeds and a future mobile app all use the same API.</li>
+<li><b>Layers:</b> entry points (API) call services; services use repositories (the only code that touches the database); plain data objects in between.</li>
+<li><b>Modules</b> with clear boundaries: Events, Forms, Registrations, Pricing, Orders, Payments, Tickets, Check-in, Reports, Notifications, Organisations, Billing, Tenancy.</li>
+<li><b>Transactional data in real tables</b> (registrations, orders, payments, tickets, check-ins), with row locking where seats are counted.</li>
+<li><b>Money in whole kobo, times in UTC</b> displayed in the event's timezone, secure random tokens, public IDs separate from database IDs.</li></ul>
+<h3>Suggested stack</h3>
+<table><tr><th>Layer</th><th>Suggestion</th><th>Why</th></tr>
+<tr><td>Back end</td><td>TypeScript: NestJS on Fastify, Drizzle ORM, BullMQ workers (D6)</td><td>Modules match the product's modules; one language shared with the web app and check-in PWA; the builder's strongest language</td></tr>
+<tr><td>Database</td><td>PostgreSQL 16, managed, with point-in-time recovery</td><td>Row locking for seats, row-level security for tenant isolation, unique indexes for idempotent check-in, JSONB for custom form answers. Re-run the capacity race test on it.</td></tr>
+<tr><td>Queue and cache</td><td>Redis</td><td>Reliable email/webhook queues and rate limits</td></tr>
+<tr><td>Front end</td><td>React + TypeScript for the admin app; server-rendered public pages; an offline-first PWA for check-in</td><td>Public pages must be light and shareable on WhatsApp; check-in must work with no internet</td></tr>
+<tr><td>Hosting</td><td>A managed cloud with a Nigerian or nearby region if latency matters</td><td>To be chosen on cost, support and where the customers are</td></tr>
+<tr><td>Email / SMS</td><td>A transactional email service; an SMS/WhatsApp provider</td><td>Deliverability and per-message cost</td></tr></table>
+<h3>Data model</h3>
+<p>The core data model has 22 tables, each with an <code>account_id</code>: districts, zones, churches, events, event_organizations, form_fields, groups, registrations, attendees, attendee_answers, orders, order_items, payments, refunds, tickets, checkins, attendance, coupons, notifications, audit_log, user_scopes, and settings. Account-level tables: accounts, plans, subscriptions, invoices, account_members, api_keys, webhook_endpoints, and import_jobs.</p>
+
+<h2>16. Design and brand</h2>
+<p>The product should feel organised, modern, trustworthy, simple, professional and warm; not corporate, cold, overly religious or complicated. The mark avoids crosses and obvious religious symbols.</p>
+<p><b>Palette and type:</b> teal for action, lime for highlights, Fraunces for headings and Figtree for text, as established on the landing page and admin app. Success, warning and error colours stay conventional (green, amber, red). Avoid heavy gradients, flyer aesthetics and dense dashboards.</p>
+
+<h2>17. Roadmap</h2>
+<p>Each stage ends with an acceptance test, so progress is measured by evidence, not by features shipped.</p>
+<table><tr><th style="width:15%">Stage</th><th>Scope</th><th>Done when</th></tr>
+<tr><td><b>0. Decide and validate</b></td><td>Decisions D1–D3; 5–10 conversations with church and district administrators; Paystack and legal checks; choose stack and hosting; pick 3–5 pilot churches</td><td>Pilot churches named; price hypothesis agreed; money-flow option confirmed in writing</td></tr>
+<tr><td><b>1. Platform foundation</b></td><td>Accounts, sign-up, login, tenancy, roles in the hierarchy, audit log, billing skeleton, CI, hosting, backups</td><td>A second account can never read the first's data (automated test); a user can sign up and be invited</td></tr>
+<tr><td><b>2. Events and registration</b></td><td>Build events, organisations, forms, individual and group registration, capacity, email confirmation, public event page, embed</td><td>Acceptance tests pass: 100 + 40-person group gives 140 correct attendees; 50 parallel on 10 seats gives exactly 10</td></tr>
+<tr><td><b>3. Paid events</b></td><td>Ticket types, early bird, coupons, orders, Paystack (option A), webhooks, holds that expire, refunds, finance screens</td><td>A real test payment confirms a registration only after verification; a replayed or forged webhook changes nothing</td></tr>
+<tr><td><b>4. Tickets and check-in</b></td><td>Ticket pages and PDFs, QR, scan app with offline mode, manual search, attendance</td><td>A 500-person simulated check-in across 3 devices, including offline, has no double check-ins</td></tr>
+<tr><td><b>5. Reports and messaging</b></td><td>Event, church, zone, district and financial reports, exports, reminders, import tools</td><td>Reports match the underlying records exactly on test data</td></tr>
+<tr><td><b>6. Pilot launch</b></td><td>3–5 real churches run real events; fix what breaks; set final prices; add billing for real</td><td>At least two paid events completed without manual intervention; pilot feedback recorded</td></tr>
+<tr><td>Later</td><td>Waitlist, recurrence, invitations, SMS/WhatsApp, Google Forms/Sheets sync, more gateways, mobile app, split payments (option B)</td><td>Driven by pilot demand</td></tr></table>
+<h3>Deliberately out of scope</h3>
+<p>Tithes and offerings, membership management, pastoral care, sermons, payroll, inventory, accounting, choir and prayer management. EveryEvent owns <b>events + registration + payment + tickets + attendance + reporting</b> and nothing more.</p>
+
+<h2>18. Why EveryEvent can win</h2>
+<ol><li><b>Free and paid are different workflows,</b> so each feels right.</li>
+<li><b>The church hierarchy is built in:</b> district → zone → church in every record, report and permission.</li>
+<li><b>Groups are first-class:</b> a zone can register 45 people at once and still get 45 tickets.</li>
+<li><b>The whole operation in one place:</b> register, pay, ticket, check in, attend, report.</li>
+<li><b>Organisation-aware reporting:</b> know exactly where every attendee came from.</li>
+<li><b>Simple for non-technical admins,</b> with a first event live in minutes.</li></ol>
+<p>It does not need to win on the number of features.</p>
+
+<h2>19. Risks and open questions</h2>
+<table><tr><th>Risk or question</th><th>Why it matters</th><th>How to handle it</th></tr>
+<tr><td>Will churches pay a subscription?</td><td>Many use free tools (Google Forms)</td><td>Pilot conversations before building; keep a useful free plan; sell time saved and fewer payment errors</td></tr>
+<tr><td>Money flow and regulation</td><td>The costliest mistake</td><td>Start with option A; get Paystack's terms and legal advice before B</td></tr>
+<tr><td>Data protection</td><td>Sensitive personal data for many organisations</td><td>Legal review, minimal collection, clear terms, export and erase</td></tr>
+<tr><td>Event-day failure</td><td>A failed check-in on the day damages trust at once</td><td>Offline check-in, load tests, monitoring, a rehearsal with each pilot church</td></tr>
+<tr><td>Support burden</td><td>Small customers need hand-holding</td><td>Guided onboarding, help content, limits on free-plan support</td></tr>
+<tr><td>Build cost</td><td>Building from scratch delays evidence of demand</td><td>Narrow first version (free-event loop, check-in, church reports); pilot gates before any wider build</td></tr>
+<tr><td>Name and brand</td><td>A product name must be available as a domain and trademark</td><td>Check "EveryEvent" availability</td></tr></table>
+<h3>Decisions needed from you</h3>
+<ol><li><b>D1:</b> confirm the customer is an Organization account at any level.</li>
+<li><b>D2:</b> confirm money-flow option A for launch.</li>
+<li><b>D3:</b> agree to test the free / church / district-denomination plan shape with pilots before setting prices.</li>
+<li>Name 3–5 pilot churches or districts you can talk to this month.</li>
+<li>Confirm the tech stack (D6), starting with PostgreSQL as the database.</li></ol>
+
+<p class="small">This guide is a product and technical plan, not legal, tax or financial advice. Confirm payment-provider terms and regulatory duties with the providers and a qualified adviser.</p>
+</body></html>

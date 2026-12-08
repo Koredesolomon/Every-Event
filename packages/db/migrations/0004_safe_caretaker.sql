@@ -1,0 +1,1 @@
+ALTER TABLE "registrations" ADD COLUMN "is_leader" boolean DEFAULT true NOT NULL;

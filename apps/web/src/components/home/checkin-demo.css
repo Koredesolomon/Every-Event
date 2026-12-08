@@ -1,0 +1,83 @@
+/*
+ * Homepage check-in demo. It is driven by scroll: the component starts a scan sequence when
+ * the section comes into view and clears it when the section is scrolled away. Each scan is a
+ * single 2.4s run of these keyframes (the element is remounted for every scan).
+ */
+
+@keyframes ee-s-tk {
+  0% { opacity: 0; transform: translateX(70px) scale(0.92); }
+  10%, 78% { opacity: 1; transform: none; }
+  90%, 100% { opacity: 0; transform: translateX(-70px) scale(0.92); }
+}
+@keyframes ee-s-sl {
+  0%, 12% { top: 4%; opacity: 0; }
+  14% { top: 4%; opacity: 1; }
+  44% { top: 94%; opacity: 1; }
+  46%, 100% { top: 94%; opacity: 0; }
+}
+@keyframes ee-s-res {
+  0%, 46% { transform: translateY(105%); }
+  54%, 84% { transform: translateY(0); }
+  92%, 100% { transform: translateY(105%); }
+}
+@keyframes ee-s-brk {
+  0%, 44% { color: #ffffff; }
+  46%, 86% { color: #5ee07a; }
+  90%, 100% { color: #ffffff; }
+}
+@keyframes ee-s-brka {
+  0%, 44% { color: #ffffff; }
+  46%, 86% { color: #eeb155; }
+  90%, 100% { color: #ffffff; }
+}
+@keyframes ee-s-arm {
+  0%, 40% { transform: rotate(0deg); }
+  48% { transform: rotate(135deg); }
+  54% { transform: rotate(155deg); }
+  60% { transform: rotate(125deg); }
+  66% { transform: rotate(155deg); }
+  72% { transform: rotate(130deg); }
+  80%, 100% { transform: rotate(0deg); }
+}
+@keyframes ee-s-bub {
+  0%, 44% { opacity: 0; transform: scale(0.7); }
+  50%, 84% { opacity: 1; transform: none; }
+  92%, 100% { opacity: 0; transform: scale(0.7); }
+}
+@keyframes ee-blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0.1); }
+}
+@keyframes ee-notice-in {
+  0% { opacity: 0; transform: translateY(16px) scale(0.92); }
+  60% { opacity: 1; transform: translateY(-4px) scale(1.02); }
+  100% { opacity: 1; transform: none; }
+}
+
+.ee-s-tk { animation: ee-s-tk 2.4s ease-in-out both; }
+.ee-s-sl {
+  position: absolute; left: 6px; right: 6px; height: 3px; border-radius: 2px;
+  background: #c7db5a; box-shadow: 0 0 14px 3px #c7db5a;
+  opacity: 0; top: 4%; animation: ee-s-sl 2.4s ease-in-out both;
+}
+.ee-s-res { transform: translateY(105%); animation: ee-s-res 2.4s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.ee-s-brk { color: #ffffff; animation: ee-s-brk 2.4s linear both; }
+.ee-s-brka { color: #ffffff; animation: ee-s-brka 2.4s linear both; }
+.ee-arm { transform-origin: 96px 196px; transform-box: view-box; }
+.ee-s-arm { animation: ee-s-arm 2.4s ease-in-out both; }
+.ee-eye { transform-box: fill-box; transform-origin: center; animation: ee-blink 5s ease-in-out infinite; }
+.ee-bub {
+  position: absolute; left: 214px; top: 6px; opacity: 0; transform-origin: left bottom;
+  background: #ffffff; color: #0f1f1f; border: 1px solid #d3dede; border-radius: 14px;
+  padding: 8px 12px; font-size: 14px; line-height: 20px; font-weight: 600; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(15, 31, 31, 0.08);
+}
+.ee-s-bub { animation: ee-s-bub 2.4s ease both; }
+.ee-notice { animation: ee-notice-in 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+/* No motion: the notifications are simply shown, and the phone stays idle. */
+@media (prefers-reduced-motion: reduce) {
+  .ee-s-tk, .ee-s-sl, .ee-s-res, .ee-s-brk, .ee-s-brka, .ee-s-arm, .ee-s-bub, .ee-notice, .ee-eye {
+    animation: none !important;
+  }
+}
